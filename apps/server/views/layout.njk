@@ -52,6 +52,11 @@
       <a href="/shop" {% if activeNav == 'shop' %}aria-current="page"{% endif %}>Shop</a>
       <a href="/custom-order" {% if activeNav == 'custom' %}aria-current="page"{% endif %}>Custom orders</a>
       <a href="/about" {% if activeNav == 'about' %}aria-current="page"{% endif %}>About</a>
+      {% if currentUser %}
+        <a href="/account" {% if activeNav == 'account' %}aria-current="page"{% endif %}>Account</a>
+      {% else %}
+        <a href="/sign-in" {% if activeNav == 'account' %}aria-current="page"{% endif %}>Sign in</a>
+      {% endif %}
       <a class="cart-pill" href="/cart" data-cart-count {% if activeNav == 'cart' %}aria-current="page"{% endif %}>Cart (0)</a>
     </nav>
   </header>

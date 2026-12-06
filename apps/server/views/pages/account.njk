@@ -1,0 +1,65 @@
+{% extends "layout.njk" %}
+
+{% block content %}
+<div class="wrap">
+  <section class="page-intro">
+    <h1 class="page-title">Your account</h1>
+    <p class="sub">Signed in with Google as <strong>{{ currentUser.name }}</strong> ({{ currentUser.email }}).</p>
+  </section>
+
+  <div class="panel-card" style="margin-bottom: 24px;">
+    <div class="account-bar">
+      <div>
+        <h2>Orders linked to your account</h2>
+        <p class="sub" style="margin: 0;">Orders placed while signed in appear here automatically.</p>
+      </div>
+      <div class="btns">
+        <a class="btn alt" href="/shop">Browse shop</a>
+        <button type="button" id="signout-btn" class="btn gold">Sign out</button>
+      </div>
+    </div>
+    <div id="auth-error" class="alert-box error" role="alert" hidden style="margin-top: 14px;"></div>
+  </div>
+
+  {% if orders.length > 0 %}
+    <ul class="order-history-list">
+      {% for order in orders %}
+        <li class="panel-card order-history-card">
+          <div class="order-history-head">
+            <div>
+              <strong>{{ order.publicNumber }}</strong>
+              <span class="order-date"> · {{ order.createdAtFormatted }}</span>
+            </div>
+            <span class="order-status-pill">{{ order.status | replace("_", " ") }}</span>
+          </div>
+          <ul class="order-history-items">
+            {% for item in order.items %}
+              <li>
+                <span>{{ item.qty }} × {{ item.nameSnapshot }}</span>
+                <span>{{ item.priceSnapshotFormatted }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+          <div class="order-history-foot">
+            {% if order.trackingNumber %}
+              <span>Tracking: <strong>{{ order.trackingNumber }}</strong></span>
+            {% else %}
+              <span>Made to order</span>
+            {% endif %}
+            <strong>Total: {{ order.totalFormatted }}</strong>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="panel-card">
+      <p style="margin-top: 0;">You haven’t placed any orders while signed in yet.</p>
+      <a class="btn" href="/shop">See what’s printing</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="/js/auth.js"></script>
+{% endblock %}

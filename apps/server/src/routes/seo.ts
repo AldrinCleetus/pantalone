@@ -22,6 +22,8 @@ seoRouter.get("/robots.txt", (_req, res) => {
     "Disallow: /cart",
     "Disallow: /checkout",
     "Disallow: /orders/",
+    "Disallow: /sign-in",
+    "Disallow: /account",
     "",
     `Sitemap: ${storeConfig.baseUrl}/sitemap.xml`,
   ];

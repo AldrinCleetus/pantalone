@@ -1,10 +1,12 @@
 import { Router } from "express";
 import { sql } from "drizzle-orm";
 import { z } from "zod";
+import { requireAuth, requireSameOrigin } from "../auth/middleware.js";
 import { db } from "../db/index.js";
 import { getProductBySlug, listActiveProducts } from "../services/catalog.js";
 import { CheckoutValidationError, createPendingOrder, quoteCart } from "../services/checkout.js";
 import { createCustomRequest } from "../services/customRequests.js";
+import { listOrdersForUser } from "../services/orders.js";
 
 export const apiRouter = Router();
 
@@ -136,7 +138,7 @@ apiRouter.post("/cart/quote", async (req, res) => {
   res.json({ quote });
 });
 
-apiRouter.post("/checkout", async (req, res) => {
+apiRouter.post("/checkout", requireAuth, requireSameOrigin, async (req, res) => {
   const parsed = checkoutSchema.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({
@@ -150,7 +152,10 @@ apiRouter.post("/checkout", async (req, res) => {
   }
 
   try {
-    const order = await createPendingOrder(parsed.data);
+    const order = await createPendingOrder({
+      ...parsed.data,
+      userId: req.authContext!.user.id,
+    });
     res.status(201).json({ order });
   } catch (err) {
     if (err instanceof CheckoutValidationError) {
@@ -194,4 +199,9 @@ apiRouter.post("/custom-requests", async (req, res) => {
   });
 
   res.status(201).json({ request: created });
+});
+
+apiRouter.get("/account/orders", requireAuth, async (req, res) => {
+  const userOrders = await listOrdersForUser(req.authContext!.user.id);
+  res.json({ orders: userOrders });
 });

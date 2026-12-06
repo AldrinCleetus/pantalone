@@ -1,7 +1,9 @@
 import { Router } from "express";
+import { isGoogleAuthConfigured } from "../auth/index.js";
 import { formatInr, storeConfig } from "../config/store.js";
 import { getProductBySlug, listActiveProducts } from "../services/catalog.js";
 import { createCustomRequest } from "../services/customRequests.js";
+import { listOrdersForUser } from "../services/orders.js";
 import { customRequestSchema } from "./api.js";
 
 export const storefrontRouter = Router();
@@ -23,9 +25,19 @@ storefrontRouter.use((_req, res, next) => {
     freeShippingThresholdFormatted: formatInr(storeConfig.freeShippingThresholdPaise),
     nameParts: splitBrandName(storeConfig.name),
   };
+  res.locals.googleAuthEnabled = isGoogleAuthConfigured;
   res.locals.ogImageUrl = `${storeConfig.baseUrl}${storeConfig.ogImagePath}`;
   next();
 });
+
+function sanitizeNextPath(raw: unknown): string {
+  if (typeof raw !== "string") return "/account";
+  const trimmed = raw.trim();
+  if (!trimmed.startsWith("/") || trimmed.startsWith("//")) {
+    return "/account";
+  }
+  return trimmed;
+}
 
 storefrontRouter.get("/", async (_req, res) => {
   const { products } = await listActiveProducts();
@@ -187,8 +199,12 @@ storefrontRouter.get("/cart", (_req, res) => {
   });
 });
 
-storefrontRouter.get("/checkout", (_req, res) => {
+storefrontRouter.get("/checkout", (req, res) => {
   res.setHeader("X-Robots-Tag", "noindex, nofollow");
+  if (!req.authContext) {
+    res.redirect(302, "/sign-in?next=%2Fcheckout");
+    return;
+  }
   res.render("pages/checkout.njk", {
     pageTitle: `Checkout — ${storeConfig.name}`,
     pageDescription: "Enter your shipping details to place your order.",
@@ -267,5 +283,45 @@ storefrontRouter.get("/contact", (_req, res) => {
     pageTitle: `Contact — ${storeConfig.name}`,
     pageDescription: `Get in touch with ${storeConfig.name} about custom orders or existing prints.`,
     canonicalUrl: `${storeConfig.baseUrl}/contact`,
+  });
+});
+
+storefrontRouter.get("/sign-in", (req, res) => {
+  res.setHeader("X-Robots-Tag", "noindex, nofollow");
+  const nextPath = sanitizeNextPath(req.query.next);
+  if (req.authContext) {
+    res.redirect(302, nextPath);
+    return;
+  }
+
+  const errorCode = typeof req.query.error === "string" ? req.query.error.trim() : "";
+
+  res.render("pages/sign-in.njk", {
+    pageTitle: `Sign in — ${storeConfig.name}`,
+    pageDescription: `Sign in with Google to finish checkout and view your ${storeConfig.name} orders.`,
+    canonicalUrl: `${storeConfig.baseUrl}/sign-in`,
+    noindex: true,
+    activeNav: "account",
+    nextPath,
+    authError: errorCode ? "Google sign-in did not complete. Please try again to continue." : "",
+  });
+});
+
+storefrontRouter.get("/account", async (req, res) => {
+  res.setHeader("X-Robots-Tag", "noindex, nofollow");
+  if (!req.authContext) {
+    res.redirect(302, "/sign-in?next=%2Faccount");
+    return;
+  }
+
+  const customerOrders = await listOrdersForUser(req.authContext.user.id);
+
+  res.render("pages/account.njk", {
+    pageTitle: `Your account — ${storeConfig.name}`,
+    pageDescription: `View your orders with ${storeConfig.name}.`,
+    canonicalUrl: `${storeConfig.baseUrl}/account`,
+    noindex: true,
+    activeNav: "account",
+    orders: customerOrders,
   });
 });

@@ -188,6 +188,10 @@ if (form) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
+      if (res.status === 401) {
+        window.location.assign("/sign-in?next=%2Fcheckout");
+        return;
+      }
       const data = await res.json();
 
       if (!res.ok) {

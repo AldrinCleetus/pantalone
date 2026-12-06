@@ -1263,3 +1263,94 @@ h2.sec {
     padding: 18px;
   }
 }
+
+/* Auth & Account */
+.auth-card {
+  max-width: 540px;
+}
+
+.google-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #ffffff;
+  color: #1b1648;
+}
+
+.google-icon {
+  flex-shrink: 0;
+}
+
+.auth-guest-note {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 2px dashed var(--line);
+}
+
+.auth-guest-note p {
+  margin: 0 0 12px;
+  color: var(--soft);
+}
+
+.account-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.account-bar h2 {
+  margin: 0 0 4px;
+}
+
+.order-history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.order-history-head,
+.order-history-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.order-date {
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.order-status-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: var(--pop2);
+  color: #1b1648;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.order-history-items {
+  list-style: none;
+  margin: 14px 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 6px;
+}
+
+.order-history-items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}

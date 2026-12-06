@@ -7,8 +7,10 @@ import express, { type NextFunction, type Request, type Response } from "express
 import helmet from "helmet";
 import nunjucks from "nunjucks";
 import { auth } from "./auth/index.js";
+import { attachSession } from "./auth/middleware.js";
 import { env } from "./config/env.js";
 import { storeConfig } from "./config/store.js";
+import { adminApiRouter } from "./routes/admin.js";
 import { apiRouter } from "./routes/api.js";
 import { seoRouter } from "./routes/seo.js";
 import { storefrontRouter } from "./routes/storefront.js";
@@ -73,6 +75,8 @@ export function createApp() {
   );
 
   app.use(seoRouter);
+  app.use(attachSession);
+  app.use("/api/admin", adminApiRouter);
   app.use("/api", apiRouter);
   app.use(storefrontRouter);
 

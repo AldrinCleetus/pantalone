@@ -38,8 +38,15 @@
       </div>
       <p class="field-hint" id="summary-note"></p>
       <div class="btns">
-        <a class="btn" href="/checkout" style="width: 100%;">Proceed to checkout</a>
+        {% if currentUser %}
+          <a class="btn" href="/checkout" style="width: 100%;">Proceed to checkout</a>
+        {% else %}
+          <a class="btn" href="/sign-in?next=%2Fcheckout" style="width: 100%;">Sign in &amp; checkout</a>
+        {% endif %}
       </div>
+      {% if not currentUser %}
+        <p class="field-hint" style="margin-top: 10px;">You’ll sign in with Google to finish checkout. Your cart stays saved.</p>
+      {% endif %}
     </aside>
   </div>
 </div>

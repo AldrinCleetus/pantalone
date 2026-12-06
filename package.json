@@ -16,7 +16,8 @@
     "format:check": "prettier --check .",
     "db:generate": "npm --workspace=apps/server run db:generate",
     "db:migrate": "npm --workspace=apps/server run db:migrate",
-    "db:seed": "npm --workspace=apps/server run db:seed"
+    "db:seed": "npm --workspace=apps/server run db:seed",
+    "admin:create": "npm --workspace=apps/server run admin:create"
   },
   "devDependencies": {
     "@eslint/js": "^9.22.0",

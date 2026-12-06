@@ -4,7 +4,9 @@
 <div class="wrap">
   <section class="page-intro">
     <h1 class="page-title">Checkout</h1>
-    <p class="sub">Ships across India. No account required — fill your delivery address to create your order.</p>
+    <p class="sub">
+      Ships across India. Signed in as <strong>{{ currentUser.email }}</strong> — this order will be saved to <a href="/account">your account</a>.
+    </p>
   </section>
 
   <div id="checkout-empty" class="panel-card" hidden>
@@ -46,6 +48,7 @@
             minlength="2"
             enterkeyhint="next"
             aria-describedby="err-customerName"
+            value="{{ currentUser.name if currentUser else '' }}"
           >
           <span class="field-error" id="err-customerName"></span>
         </div>
@@ -81,6 +84,7 @@
               required
               enterkeyhint="next"
               aria-describedby="err-email"
+              value="{{ currentUser.email if currentUser else '' }}"
             >
             <span class="field-error" id="err-email"></span>
           </div>
