@@ -17,26 +17,199 @@
         <a class="btn alt" href="/custom-order">Ask for something custom</a>
       </div>
     </div>
-    <div class="bed" role="img" aria-label="Illustration of a dome-shaped 3D print in progress on a build plate">
-      <svg viewBox="0 0 360 390" aria-hidden="true">
-        <path d="M60 330 Q60 118 180 88 Q300 118 300 330Z" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2.5" stroke-dasharray="7 7"/>
-        <rect x="20" y="330" width="320" height="26" rx="6" fill="currentColor"/>
-        <rect x="20" y="356" width="320" height="8" fill="#F0306E"/>
+    <div class="bed">
+      <svg
+        class="printer-svg"
+        viewBox="0 0 440 420"
+        role="img"
+        aria-label="Isometric 3D printer building a pink and gold knight helmet layer by layer on a gridded build plate"
+      >
+        <defs>
+          <pattern
+            id="iso-layers-left"
+            width="12"
+            height="6"
+            patternUnits="userSpaceOnUse"
+            patternTransform="skewY(30)"
+          >
+            <rect width="12" height="3" fill="#F0306E"/>
+            <rect y="3" width="12" height="3" fill="#D4215B"/>
+          </pattern>
+          <pattern
+            id="iso-layers-right"
+            width="12"
+            height="6"
+            patternUnits="userSpaceOnUse"
+            patternTransform="skewY(-30)"
+          >
+            <rect width="12" height="3" fill="#C41A50"/>
+            <rect y="3" width="12" height="3" fill="#A51443"/>
+          </pattern>
+          <pattern
+            id="infill-grid"
+            width="10"
+            height="10"
+            patternUnits="userSpaceOnUse"
+            patternTransform="rotate(30) scale(1 0.577)"
+          >
+            <rect width="10" height="10" fill="#FFE8A3"/>
+            <path d="M 0 0 L 10 0 M 0 0 L 0 10" stroke="#F0306E" stroke-width="1.35" stroke-opacity="0.72"/>
+          </pattern>
+          <clipPath id="print-clip">
+            <polygon id="print-clip-poly" points="0,182 220,161 440,182 440,420 0,420"/>
+          </clipPath>
+        </defs>
+
+        <!-- Back printer frame (Z-posts + top gantry bridge) -->
+        <g class="printer-frame">
+          <!-- Left & right tower feet -->
+          <rect x="34" y="294" width="24" height="18" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/>
+          <rect x="382" y="294" width="24" height="18" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/>
+          <!-- Z-axis columns -->
+          <rect x="39" y="72" width="14" height="226" rx="3" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/>
+          <line x1="46" y1="78" x2="46" y2="294" stroke="var(--ink)" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="3 4"/>
+          <rect x="387" y="72" width="14" height="226" rx="3" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/>
+          <line x1="394" y1="78" x2="394" y2="294" stroke="var(--ink)" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="3 4"/>
+          <!-- Top crossbeam -->
+          <rect x="32" y="64" width="376" height="14" rx="4" fill="var(--ink)"/>
+          <rect x="38" y="67" width="364" height="4" rx="2" fill="var(--panel)" fill-opacity="0.22"/>
+          <!-- Top-mounted filament spool -->
+          <g class="spool">
+            <rect x="88" y="48" width="12" height="18" rx="2" fill="var(--ink)"/>
+            <circle cx="94" cy="40" r="24" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/>
+            <circle cx="94" cy="40" r="18" fill="#F0306E" stroke="var(--ink)" stroke-width="2"/>
+            <circle cx="94" cy="40" r="12" fill="none" stroke="#FF7AA8" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <circle cx="94" cy="40" r="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+          </g>
+        </g>
+
+        <!-- Isometric heated build plate -->
+        <g class="build-plate">
+          <!-- Shadow on desk -->
+          <polygon points="64,316 220,406 376,316 220,226" fill="var(--ink)" fill-opacity="0.1"/>
+          <!-- Heated bed glowing under-lip -->
+          <polygon points="64,315 220,405 220,410 64,320" fill="#F0306E"/>
+          <polygon points="220,405 376,315 376,320 220,410" fill="#B81B4E"/>
+          <!-- Plate thickness sides -->
+          <polygon points="64,306 220,396 220,406 64,316" fill="var(--soft)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="220,396 376,306 376,316 220,406" fill="var(--ink)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Plate top surface -->
+          <polygon points="64,306 220,216 376,306 220,396" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Isometric build grid -->
+          <g stroke="var(--ink)" stroke-opacity="0.16" stroke-width="1.2">
+            <line x1="90" y1="291" x2="246" y2="381"/>
+            <line x1="116" y1="276" x2="272" y2="366"/>
+            <line x1="142" y1="261" x2="298" y2="351"/>
+            <line x1="168" y1="246" x2="324" y2="336"/>
+            <line x1="194" y1="231" x2="350" y2="321"/>
+            <line x1="90" y1="321" x2="246" y2="231"/>
+            <line x1="116" y1="336" x2="272" y2="246"/>
+            <line x1="142" y1="351" x2="298" y2="261"/>
+            <line x1="168" y1="366" x2="324" y2="276"/>
+            <line x1="194" y1="381" x2="350" y2="291"/>
+          </g>
+          <!-- Purge / prime line on front-left edge -->
+          <line x1="100" y1="316" x2="156" y2="348" stroke="#F0306E" stroke-width="3" stroke-linecap="round"/>
+        </g>
+
+        <!-- Blueprint wireframe ghost (shows the complete helmet target shape) -->
+        <g class="blueprint-ghost" fill="none" stroke="var(--ink)" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="5 5" stroke-linejoin="round">
+          <polygon points="143.8,306 220,350 296.2,306 289.3,292 220,252 150.7,292"/>
+          <polygon points="157.6,276 220,312 282.4,276 287.5,242 280.6,210 258.1,184 233.9,166 220,158 206.1,166 181.9,184 159.4,210 152.5,242"/>
+          <polyline points="220,350 220,245 220,158"/>
+          <!-- Crest fin ghost -->
+          <polygon points="216,238 220,240 224,238 224,146 220,142 216,146" stroke="#F0306E" stroke-opacity="0.45"/>
+        </g>
+
+        <!-- Solid 3D-printed Knight Helmet (clipped progressively from the bed up) -->
+        <g id="printed" clip-path="url(#print-clip)">
+          <!-- Base plinth -->
+          <polygon points="143.8,306 220,350 220,332 150.7,292" fill="url(#iso-layers-left)" stroke="#1B1648" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="220,350 296.2,306 289.3,292 220,332" fill="url(#iso-layers-right)" stroke="#1B1648" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="150.7,292 220,252 289.3,292 220,332" fill="#FF6B9D" stroke="#1B1648" stroke-width="2.5" stroke-linejoin="round"/>
+
+          <!-- Neck / gorget collar -->
+          <polygon points="175.0,292 220,318 220,306 168.0,276" fill="url(#iso-layers-left)" stroke="#1B1648" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="220,318 265.0,292 272.0,276 220,306" fill="url(#iso-layers-right)" stroke="#1B1648" stroke-width="2.5" stroke-linejoin="round"/>
+
+          <!-- Helm main cheekplates -->
+          <polygon points="157.6,276 220,312 220,281 220,245 159.4,210 152.5,242" fill="url(#iso-layers-left)" stroke="#1B1648" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="220,312 282.4,276 287.5,242 280.6,210 220,245 220,281" fill="url(#iso-layers-right)" stroke="#1B1648" stroke-width="2.5" stroke-linejoin="round"/>
+
+          <!-- Lower breather vents -->
+          <line x1="186" y1="276" x2="186" y2="288" stroke="#1B1648" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="196" y1="282" x2="196" y2="294" stroke="#1B1648" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="254" y1="276" x2="254" y2="288" stroke="#1B1648" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="244" y1="282" x2="244" y2="294" stroke="#1B1648" stroke-width="2.5" stroke-linecap="round"/>
+
+          <!-- Gold visor frame & dark eye slits -->
+          <polygon points="166.2,251.8 212.0,283.7 212.1,265.3 169.0,231.4" fill="#FFC83D" stroke="#1B1648" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="174.5,248.5 206.0,271.0 206.0,263.5 176.0,240.5" fill="#1B1648"/>
+          <polygon points="273.8,251.8 228.0,283.7 227.9,265.3 271.0,231.4" fill="#E6AE22" stroke="#1B1648" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="265.5,248.5 234.0,271.0 234.0,263.5 264.0,240.5" fill="#1B1648"/>
+
+          <!-- Faceted crown -->
+          <polygon points="159.4,210 220,245 220,206 220,174 206.1,166 181.9,184" fill="url(#iso-layers-left)" stroke="#1B1648" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="220,245 280.6,210 258.1,184 233.9,166 220,174 220,206" fill="url(#iso-layers-right)" stroke="#1B1648" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="206.1,166 220,158 233.9,166 220,174" fill="#FF6B9D" stroke="#1B1648" stroke-width="2.5" stroke-linejoin="round"/>
+
+          <!-- Center crest ridge -->
+          <polygon points="216,238 220,240 220,142 216,146" fill="#FFC83D" stroke="#1B1648" stroke-width="2" stroke-linejoin="round"/>
+          <polygon points="220,240 224,238 224,146 220,142" fill="#E6AE22" stroke="#1B1648" stroke-width="2" stroke-linejoin="round"/>
+        </g>
+
+        <!-- Active freshly-printed top slice with exposed infill grid -->
+        <polygon
+          id="active-slice"
+          points="183.6,182 220,161 256.4,182 220,203"
+          fill="url(#infill-grid)"
+          stroke="#1B1648"
+          stroke-width="2.2"
+          stroke-linejoin="round"
+        />
+
+        <!-- Bowden PTFE filament tube connecting spool to moving printhead -->
+        <path
+          id="bowden-tube"
+          d="M 116 44 C 150 44, 210 72, 226 134"
+          fill="none"
+          stroke="#F0306E"
+          stroke-width="3.5"
+          stroke-linecap="round"
+        />
+
+        <!-- Moving X-gantry rail -->
+        <g id="x-gantry" transform="translate(0, 138)">
+          <rect x="35" y="-7" width="18" height="14" rx="3" fill="#FFC83D" stroke="var(--ink)" stroke-width="2.2"/>
+          <rect x="387" y="-7" width="18" height="14" rx="3" fill="#FFC83D" stroke="var(--ink)" stroke-width="2.2"/>
+          <rect x="53" y="-4" width="334" height="8" rx="2" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.2"/>
+          <line x1="56" y1="0" x2="384" y2="0" stroke="var(--ink)" stroke-opacity="0.35" stroke-width="1.5"/>
+        </g>
+
+        <!-- Moving printhead carriage (origin 0,0 is the brass nozzle tip) -->
+        <g id="printhead" transform="translate(226, 182)">
+          <!-- Nozzle extrusion glow dot -->
+          <circle id="nozzle-glow" cx="0" cy="0" r="4.5" fill="#FFC83D" stroke="#F0306E" stroke-width="2"/>
+          <!-- Brass nozzle cone -->
+          <polygon points="-4.5,-10 4.5,-10 1.5,0 -1.5,0" fill="#FFC83D" stroke="#1B1648" stroke-width="1.8" stroke-linejoin="round"/>
+          <!-- Heater block -->
+          <rect x="-8" y="-18" width="16" height="8" rx="1.5" fill="#F0306E" stroke="#1B1648" stroke-width="2"/>
+          <!-- Extruder housing & cooling fan -->
+          <rect x="-15" y="-48" width="30" height="30" rx="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/>
+          <circle cx="0" cy="-33" r="9" fill="var(--ink)"/>
+          <circle cx="0" cy="-33" r="4" fill="#FFC83D"/>
+          <!-- Bowden coupler -->
+          <rect x="-4" y="-54" width="8" height="6" rx="1.5" fill="#FFC83D" stroke="#1B1648" stroke-width="2"/>
+        </g>
       </svg>
-      <div class="printed" id="printed" aria-hidden="true">
-        <svg viewBox="0 0 360 390" aria-hidden="true">
-          <defs>
-            <pattern id="layer-lines" width="10" height="10" patternUnits="userSpaceOnUse">
-              <rect width="10" height="5" fill="#F0306E"/>
-              <rect y="5" width="10" height="5" fill="#D6205A"/>
-            </pattern>
-          </defs>
-          <path d="M60 330 Q60 118 180 88 Q300 118 300 330Z" fill="url(#layer-lines)" stroke="#1B1648" stroke-width="3"/>
-          <path d="M120 210 Q150 160 180 175 Q210 160 240 210 Q210 195 180 205 Q150 195 120 210Z" fill="#FFC83D" stroke="#1B1648" stroke-width="3"/>
-        </svg>
+
+      <div class="print-hud">
+        <div class="print-status" id="status">
+          <span class="print-dot" aria-hidden="true"></span>
+          <span>Printing layer <b>412</b> of 480</span>
+        </div>
+        <button type="button" class="print-toggle" id="print-toggle">Replay</button>
       </div>
-      <div class="nozzle" id="nozzle" aria-hidden="true"></div>
-      <div class="print-status" id="status">Printing layer <b>0</b> of 480</div>
     </div>
   </section>
 </div>
