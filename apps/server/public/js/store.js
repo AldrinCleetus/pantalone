@@ -3,14 +3,52 @@ import { CART_KEY, readCart, updateCartBadge, writeCart } from "./cart-storage.j
 const THEME_KEY = "color-scheme";
 
 let toastTimer = null;
+let supportsDisplayTransition;
+
+function canTransitionDisplay() {
+  if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+  if (!window.CSS?.supports?.("transition-behavior", "allow-discrete") || !document.body) {
+    supportsDisplayTransition = false;
+    return false;
+  }
+  const probe = document.createElement("div");
+  probe.style.cssText = "transition: display 1s allow-discrete !important; display: block;";
+  document.body.appendChild(probe);
+  void window.getComputedStyle(probe).display;
+  probe.style.display = "none";
+  supportsDisplayTransition = window.getComputedStyle(probe).display === "block";
+  probe.remove();
+  return supportsDisplayTransition;
+}
+
+async function hideToast(toast) {
+  if (canTransitionDisplay()) {
+    toast.hidden = true;
+    return;
+  }
+  toast.setAttribute("data-closing", "");
+  const animations = toast.getAnimations ? toast.getAnimations() : [];
+  if (animations.length > 0) {
+    await Promise.race([
+      Promise.allSettled(animations.map((a) => a.finished)),
+      new Promise((resolve) => setTimeout(resolve, 400)),
+    ]);
+  }
+  if (toast.hasAttribute("data-closing")) {
+    toast.removeAttribute("data-closing");
+    toast.hidden = true;
+  }
+}
+
 function showToast(message) {
   const toast = document.getElementById("toast");
   if (!toast) return;
-  toast.textContent = message;
-  toast.classList.add("on");
   if (toastTimer) clearTimeout(toastTimer);
+  toast.removeAttribute("data-closing");
+  toast.hidden = false;
+  toast.textContent = message;
   toastTimer = setTimeout(() => {
-    toast.classList.remove("on");
+    void hideToast(toast);
   }, 1700);
 }
 
